@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Zone Client{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h1 class="h3 mb-0">👤 Zone Client</h1>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Bienvenue dans votre espace client !</p>
+                    
+                    <div class="alert alert-success">
+                        <strong>✅ Accès autorisé !</strong><br>
+                        Vous êtes connecté en tant que : <strong>{{ user.email }}</strong><br>
+                        Rôles : <span class="badge bg-primary">{{ user.roles|join(', ') }}</span>
+                    </div>
+                    
+                    <h4>Fonctionnalités client disponibles :</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">Gestion de votre profil</li>
+                        <li class="list-group-item">Historique des commandes</li>
+                        <li class="list-group-item">Support client</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">Se déconnecter</a>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="{{ path('app_admin') }}" class="btn btn-outline-warning">Zone Admin</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

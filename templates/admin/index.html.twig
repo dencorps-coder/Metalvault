@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Zone Admin{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-danger text-white">
+                    <h1 class="h3 mb-0">🔒 Zone Administrateur</h1>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Bienvenue dans la zone administrateur !</p>
+                    
+                    <div class="alert alert-success">
+                        <strong>✅ Accès autorisé !</strong><br>
+                        Vous êtes connecté en tant que : <strong>{{ user.email }}</strong><br>
+                        Rôles : <span class="badge bg-primary">{{ user.roles|join(', ') }}</span>
+                    </div>
+                    
+                    <h4>Fonctionnalités admin disponibles :</h4>
+                    <ul class="list-group">
+                        <li class="list-group-item">Gestion des utilisateurs</li>
+                        <li class="list-group-item">Configuration du système</li>
+                        <li class="list-group-item">Accès à toutes les zones</li>
+                    </ul>
+                    
+                    <div class="mt-4">
+                        <a href="{{ path('app_logout') }}" class="btn btn-outline-danger">Se déconnecter</a>
+                        <a href="{{ path('app_client') }}" class="btn btn-outline-info">Zone Client</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
